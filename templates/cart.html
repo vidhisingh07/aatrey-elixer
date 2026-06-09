@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your Cart - BURANSH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F7F3EA;
+            color: #1a1008;
+        }
+
+        a { text-decoration: none; }
+
+        .header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background: white;
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .brand-title { font-size: 20px; font-weight: bold; color: #A11D33; letter-spacing: 2px; }
+        .brand-subtitle { font-size: 11px; color: #2E5E3B; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 22px; margin-left: 30px; }
+        .nav-links a { color: #333; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+        .nav-links a:hover { color: #A11D33; }
+        .cart-icon { margin-left: auto; padding-right: 10px; position: relative; font-size: 24px; }
+        .cart-icon a { color: #1a1008; }
+        .cart-badge {
+            position: absolute; top: -8px; right: -10px;
+            background: #A11D33; color: white;
+            font-size: 11px; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 30px 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 26px;
+            color: #2E5E3B;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            margin-top: 100px;
+        }
+
+        .page-sub {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .cart-box {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0e8d8;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .item-name {
+            flex: 1;
+            font-size: 14px;
+            color: #1a1008;
+            min-width: 150px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: #2E5E3B;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover { background: #1e3f28; }
+
+        .qty-number {
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .item-subtotal {
+            font-size: 15px;
+            font-weight: bold;
+            color: #A11D33;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .remove-btn {
+            color: #999;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            padding: 4px 10px;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            color: #A11D33;
+            border-color: #A11D33;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        .empty-cart .emoji { font-size: 48px; display: block; margin-bottom: 12px; }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: #f9f5ee;
+        }
+
+        .total-label { font-size: 15px; color: #555; letter-spacing: 1px; }
+        .total-amount { font-size: 22px; font-weight: bold; color: #A11D33; }
+
+        .cart-actions {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: block;
+            padding: 13px;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .btn-green { background: #2E5E3B; color: white; }
+        .btn-green:hover { background: #1e3f28; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #A11D33;
+            color: #A11D33;
+        }
+
+        .btn-outline:hover { background: #A11D33; color: white; }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .cart-item { gap: 8px; }
+            .item-name { font-size: 13px; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="{{ url_for('static', filename='images/logo.jpg') }}" class="logo" alt="Logo">
+    <div class="brand-text">
+        <div class="brand-title">BURANSH</div>
+        <div class="brand-subtitle">by Aatrey Elixir</div>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/shop">Shop</a>
+    </nav>
+    <div class="cart-icon">
+        <a href="/cart">
+            🛒
+            {% if cart_count > 0 %}
+                <span class="cart-badge">{{ cart_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1 class="page-title">YOUR CART 🛒</h1>
+    <p class="page-sub">Review your items before checkout</p>
+
+    <div class="cart-box">
+
+        {% if cart_items %}
+
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="item-name">{{ item.name }}</div>
+                <div class="qty-controls">
+                    <a class="qty-btn" href="/decrease/{{ item.id }}">−</a>
+                    <span class="qty-number">{{ item.qty }}</span>
+                    <a class="qty-btn" href="/increase/{{ item.id }}">+</a>
+                </div>
+                <div class="item-subtotal">₹{{ item.subtotal }}</div>
+                <a class="remove-btn" href="/remove/{{ item.id }}">Remove</a>
+            </div>
+            {% endfor %}
+
+            <div class="total-row">
+                <span class="total-label">TOTAL</span>
+                <span class="total-amount">₹{{ total }}</span>
+            </div>
+
+            <div class="cart-actions">
+                <a href="/checkout"><button class="btn btn-green">Proceed to Checkout →</button></a>
+                <a href="/"><button class="btn btn-outline">← Continue Shopping</button></a>
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+                <span class="emoji">🛒</span>
+                Your cart is empty.
+                <br><br>
+                <a href="/"><button class="btn btn-green" style="width:200px;margin:auto;">Shop Now</button></a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

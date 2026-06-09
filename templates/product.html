@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ product.name }} - BURANSH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F7F3EA;
+            color: #1a1008;
+        }
+
+        a { text-decoration: none; }
+
+        .header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background: white;
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .brand-title { font-size: 20px; font-weight: bold; color: #A11D33; letter-spacing: 2px; }
+        .brand-subtitle { font-size: 11px; color: #2E5E3B; text-transform: uppercase; letter-spacing: 1px; }
+
+        .nav-links { display: flex; gap: 22px; margin-left: 30px; }
+        .nav-links a { color: #333; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+        .nav-links a:hover { color: #A11D33; }
+
+        .cart-icon { margin-left: auto; padding-right: 10px; position: relative; font-size: 24px; }
+        .cart-icon a { color: #1a1008; }
+        .cart-badge {
+            position: absolute; top: -8px; right: -10px;
+            background: #A11D33; color: white;
+            font-size: 11px; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .box {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .box img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-info h1 {
+            font-size: 20px;
+            color: #1a1008;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #A11D33;
+            margin-bottom: 16px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .info-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0e8d8;
+            color: #555;
+        }
+
+        .info-table td:first-child {
+            font-weight: bold;
+            color: #2E5E3B;
+            width: 110px;
+        }
+
+        .btn {
+            display: block;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn-green {
+            background: #2E5E3B;
+            color: white;
+        }
+
+        .btn-green:hover { background: #1e3f28; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #A11D33;
+            color: #A11D33;
+        }
+
+        .btn-outline:hover {
+            background: #A11D33;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .box { flex-direction: column; align-items: center; }
+            .box img { width: 100%; height: 220px; }
+            .nav-links { display: none; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="{{ url_for('static', filename='images/logo.jpg') }}" class="logo" alt="Logo">
+    <div class="brand-text">
+        <div class="brand-title">BURANSH</div>
+        <div class="brand-subtitle">by Aatrey Elixir</div>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/shop">Shop</a>
+    </nav>
+    <div class="cart-icon">
+        <a href="/cart">
+            🛒
+            {% if cart_count > 0 %}
+                <span class="cart-badge">{{ cart_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="box">
+
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <div class="price">₹{{ product.price }}</div>
+
+            <table class="info-table">
+                <tr>
+                    <td>Flavour</td>
+                    <td>{{ product.flavour }}</td>
+                </tr>
+                <tr>
+                    <td>Volume</td>
+                    <td>{{ product.ml }}</td>
+                </tr>
+                <tr>
+                    <td>Description</td>
+                    <td>{{ product.description }}</td>
+                </tr>
+            </table>
+
+            <a href="/add_to_cart/{{ product.id }}">
+                <button class="btn btn-green">Add to Cart 🛒</button>
+            </a>
+
+            <a href="/">
+                <button class="btn btn-outline">← Continue Shopping</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
